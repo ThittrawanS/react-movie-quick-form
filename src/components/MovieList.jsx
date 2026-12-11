@@ -11,7 +11,7 @@ export default function MovieList({ movies, value, onChange, error }) {
 
   return (
     <fieldset className="m-0 min-w-0 border-0 p-0" aria-describedby={errorId}>
-      <legend className="mb-3 text-sm font-medium text-gray-900">
+      <legend className="mb-3 text-sm font-medium text-gray-900 dark:text-gray-100">
         เลือกหนังที่คุณชอบ
         <span className="text-red-500"> *</span>
       </legend>
@@ -23,10 +23,10 @@ export default function MovieList({ movies, value, onChange, error }) {
           onChange={onChange}
           renderOption={(option) => (
             <>
-              <span className="font-semibold text-gray-900">
+              <span className="font-semibold text-gray-900 dark:text-gray-100">
                 {option.title} ({option.year})
               </span>
-              <span className="mt-0.5 block font-normal text-gray-500">
+              <span className="mt-0.5 block font-normal text-gray-500 dark:text-gray-400">
                 Director: {option.director}
               </span>
             </>

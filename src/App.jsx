@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ThemeToggle from "./components/ThemeToggle";
 import movies from "./constants/movies";
 import SurveyForm from "./components/SurveyForm";
 import SurveySummary from "./components/SurveySummary";
@@ -52,10 +53,13 @@ function App() {
 
   return (
     <main className="w-full max-w-[440px]">
-      <section className="overflow-hidden rounded-xl bg-white shadow-[0_10px_40px_rgba(15,23,42,0.08)]">
+      <section className="overflow-hidden rounded-xl bg-white shadow-[0_10px_40px_rgba(15,23,42,0.08)] dark:bg-slate-900 dark:shadow-[0_10px_40px_rgba(0,0,0,0.35)]">
         <header className="flex items-center gap-2.5 bg-gradient-to-r from-violet-700 to-violet-500 px-6 py-4 text-white">
           <FilmIcon />
           <h1 className="text-xl font-semibold tracking-tight">Movie Survey</h1>
+          <div className="ml-auto">
+            <ThemeToggle />
+          </div>
         </header>
         <div className="px-6 py-6">
           {submission ? (
