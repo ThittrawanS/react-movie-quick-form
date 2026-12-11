@@ -1,3 +1,5 @@
+import { RadioGroup as ChakraRadioGroup } from "@chakra-ui/react";
+
 export default function RadioGroup({
   name,
   options,
@@ -6,23 +8,34 @@ export default function RadioGroup({
   renderOption,
 }) {
   return (
-    <div className="flex flex-col gap-4">
+    <ChakraRadioGroup.Root
+      name={name}
+      colorPalette="pink"
+      value={value}
+      onValueChange={(details) => {
+        onChange({
+          target: { name, value: details.value ?? "" },
+        });
+      }}
+      display="flex"
+      flexDirection="column"
+      gap="4"
+      alignItems="flex-start"
+    >
       {options.map((option) => (
-        <label
+        <ChakraRadioGroup.Item
           key={option.value}
-          className="flex cursor-pointer items-start gap-3"
+          value={option.value}
+          alignItems="flex-start"
+          gap="3"
         >
-          <input
-            type="radio"
-            name={name}
-            value={option.value}
-            checked={value === option.value}
-            onChange={onChange}
-            className="mt-1 h-4 w-4 accent-neutral-900"
-          />
-          <span className="min-w-0 text-sm leading-5">{renderOption(option)}</span>
-        </label>
+          <ChakraRadioGroup.ItemHiddenInput />
+          <ChakraRadioGroup.ItemIndicator mt="1" />
+          <ChakraRadioGroup.ItemText>
+            {renderOption(option)}
+          </ChakraRadioGroup.ItemText>
+        </ChakraRadioGroup.Item>
       ))}
-    </div>
+    </ChakraRadioGroup.Root>
   );
 }
