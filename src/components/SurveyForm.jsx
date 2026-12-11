@@ -40,15 +40,17 @@ export default function SurveyForm({
         error={errors.movie}
         onChange={onFieldChange}
       />
-      <TextField
-        id="comment"
-        name="comment"
-        label="ความคิดเห็นเกี่ยวกับหนัง"
-        multiline
-        placeholder="พิมพ์ความคิดเห็นของคุณที่นี่..."
-        value={values.comment}
-        onChange={onFieldChange}
-      />
+      <div className="pt-6">
+        <TextField
+          id="comment"
+          name="comment"
+          label="ความคิดเห็นเกี่ยวกับหนัง"
+          multiline
+          placeholder="พิมพ์ความคิดเห็นของคุณที่นี่..."
+          value={values.comment}
+          onChange={onFieldChange}
+        />
+      </div>
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <button
           type="button"
